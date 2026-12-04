@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anglo C/G Concertina Button Map and Fingering Guide – Help</title>
-<meta name="description" content="The full 30-button Anglo C/G concertina button map with push and pull notes, ABC notation basics, and how the optimal fingering is calculated.">
+<title>Anglo C/G Concertina Button Layout and Note Chart</title>
+<meta name="description" content="Anglo C/G concertina button layout and note chart: the push and pull note of all 30 buttons, and on which buttons every note can be played.">
 <link rel="canonical" href="https://jeroenrijsdijk.nl/concertina/help.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jeroenrijsdijk.nl/concertina/help.html">
-<meta property="og:title" content="Anglo C/G Concertina Button Map and Fingering Guide">
+<meta property="og:title" content="Anglo C/G Concertina Button Layout and Note Chart">
 <meta property="og:image" content="https://jeroenrijsdijk.nl/concertina/img/og.jpg">
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=dev">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,6 +16,12 @@
 <script src="version.js?v=dev" defer></script>
 <style>
   body { font-size: 16px; line-height: 1.65; }
+  .help-lead { color: var(--muted); margin: 6px 0 4px; }
+  .note-chart { border-collapse: collapse; margin: 10px 0 24px; font-size: 14px; }
+  .note-chart th { font-family: var(--display); font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase;
+                   background: var(--ink); color: #fff; padding: 5px 12px; text-align: left; }
+  .note-chart td { padding: 3px 12px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 13px; }
+  .note-chart tr:nth-child(even) td { background: var(--surface); }
   .help-h1 { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: 0.3px; color: var(--ink); line-height: 1.2; margin-top: 8px; }
   .page {
     max-width: 740px;
@@ -229,7 +235,8 @@
 </header>
 
 <div class="page">
-  <h1 class="help-h1">Anglo C/G concertina button map and fingering guide</h1>
+  <h1 class="help-h1">Anglo C/G concertina button layout and note chart</h1>
+  <p class="help-lead">The button layout of a 30-button Anglo concertina in C/G, a note chart that shows on which buttons every note can be played (push or pull), and a guide to the Concertina Fingering Tool.</p>
 
   <h2>What does this tool do?</h2>
   <p>
@@ -291,10 +298,11 @@
     This tool covers all 60 button positions (30 push + 30 pull).
   </p>
 
-  <h2>Button map (C/G Anglo, this instrument)</h2>
+  <h2 id="button-layout">Anglo concertina button layout (30-button C/G)</h2>
   <p>
-    The note layout below matches exactly what is stored in <code>KEYS_DATA</code> in <code>keys.js</code>.
-    If your concertina differs, the source code can be adapted.
+    This button layout shows the note of every button on a 30-button C/G Anglo concertina, on the push and on the pull:
+    three rows per hand (t = top, accidentals; c = middle, C row; g = bottom, G row), five buttons per row, button 1 nearest the player.
+    It is the layout the tool uses (<code>KEYS_DATA</code> in <code>keys.js</code>); if your concertina differs, you can upload your own layout.
     <span class="push-text">Blue = push</span> &nbsp; <span class="pull-text">Red = pull</span>.
   </p>
 
@@ -413,6 +421,62 @@
         <td><span class="p">D#4</span><span class="u">F#4</span></td>
         <td class="row-cell">g</td>
       </tr>
+    </tbody>
+  </table>
+
+  <h2 id="note-chart">Anglo concertina note chart: which buttons play each note</h2>
+  <p>
+    The same layout the other way round: for every note, the buttons that play it.
+    A button is written as hand (L/R), row (t, c, g) and number, so <code>Lc3</code> is the left hand, c row, button 3 —
+    the same labels the tool puts under the notes. <span class="push-text">Blue = push</span>, <span class="pull-text">red = pull</span>.
+    17 of the 39 notes can be played on more than one button; that choice is what the Concertina Fingering Tool makes for you, note by note.
+  </p>
+  <p>
+    The first column uses the note names of the tool, which are two octaves lower than standard pitch
+    (the tool's C2 is middle C); the second column gives the standard pitch.
+  </p>
+  <table class="note-chart">
+    <thead><tr><th>Note</th><th>Standard pitch</th><th>Push</th><th>Pull</th></tr></thead>
+    <tbody>
+        <tr><td>C1</td><td>C3</td><td><span class="push-text">Lc5</span></td><td>–</td></tr>
+        <tr><td>E1</td><td>E3</td><td><span class="push-text">Lt5</span></td><td>–</td></tr>
+        <tr><td>F1</td><td>F3</td><td>–</td><td><span class="pull-text">Lt5</span></td></tr>
+        <tr><td>G1</td><td>G3</td><td><span class="push-text">Lc4</span></td><td><span class="pull-text">Lc5</span></td></tr>
+        <tr><td>A1</td><td>A3</td><td><span class="push-text">Lt4</span></td><td><span class="pull-text">Lg5</span></td></tr>
+        <tr><td>BB1</td><td>A#3</td><td>–</td><td><span class="pull-text">Lt4</span></td></tr>
+        <tr><td>B1</td><td>B3</td><td><span class="push-text">Lg5</span></td><td><span class="pull-text">Lc4</span></td></tr>
+        <tr><td>C2</td><td>C4 (middle C)</td><td><span class="push-text">Lc3</span></td><td>–</td></tr>
+        <tr><td>C#2</td><td>C#4</td><td><span class="push-text">Lt3</span></td><td>–</td></tr>
+        <tr><td>D2</td><td>D4</td><td><span class="push-text">Lg4</span></td><td><span class="pull-text">Lc3</span></td></tr>
+        <tr><td>D#2</td><td>D#4</td><td>–</td><td><span class="pull-text">Lt3</span></td></tr>
+        <tr><td>E2</td><td>E4</td><td><span class="push-text">Lc2</span></td><td>–</td></tr>
+        <tr><td>F2</td><td>F4</td><td>–</td><td><span class="pull-text">Lc2</span></td></tr>
+        <tr><td>F#2</td><td>F#4</td><td>–</td><td><span class="pull-text">Lg4</span></td></tr>
+        <tr><td>G2</td><td>G4</td><td><span class="push-text">Lc1</span> <span class="push-text">Lg3</span></td><td><span class="pull-text">Lt2</span></td></tr>
+        <tr><td>G#2</td><td>G#4</td><td><span class="push-text">Lt1</span></td><td>–</td></tr>
+        <tr><td>A2</td><td>A4</td><td><span class="push-text">Lt2</span></td><td><span class="pull-text">Lc1</span> <span class="pull-text">Lg3</span></td></tr>
+        <tr><td>BB2</td><td>A#4</td><td>–</td><td><span class="pull-text">Lt1</span></td></tr>
+        <tr><td>B2</td><td>B4</td><td><span class="push-text">Lg2</span></td><td><span class="pull-text">Rc1</span></td></tr>
+        <tr><td>C3</td><td>C5</td><td><span class="push-text">Rc1</span></td><td><span class="pull-text">Lg2</span></td></tr>
+        <tr><td>C#3</td><td>C#5</td><td><span class="push-text">Rt1</span> <span class="push-text">Rt2</span></td><td><span class="pull-text">Rt1</span></td></tr>
+        <tr><td>D3</td><td>D5</td><td><span class="push-text">Lg1</span></td><td><span class="pull-text">Rc2</span></td></tr>
+        <tr><td>D#3</td><td>D#5</td><td>–</td><td><span class="pull-text">Rt2</span></td></tr>
+        <tr><td>E3</td><td>E5</td><td><span class="push-text">Rc2</span></td><td><span class="pull-text">Lg1</span></td></tr>
+        <tr><td>F3</td><td>F5</td><td>–</td><td><span class="pull-text">Rc3</span></td></tr>
+        <tr><td>F#3</td><td>F#5</td><td>–</td><td><span class="pull-text">Rg1</span></td></tr>
+        <tr><td>G3</td><td>G5</td><td><span class="push-text">Rc3</span> <span class="push-text">Rg1</span></td><td><span class="pull-text">Rt3</span></td></tr>
+        <tr><td>G#3</td><td>G#5</td><td><span class="push-text">Rt3</span></td><td>–</td></tr>
+        <tr><td>A3</td><td>A5</td><td>–</td><td><span class="pull-text">Rc4</span> <span class="pull-text">Rg2</span></td></tr>
+        <tr><td>BB3</td><td>A#5</td><td>–</td><td><span class="pull-text">Rt4</span></td></tr>
+        <tr><td>B3</td><td>B5</td><td><span class="push-text">Rg2</span></td><td><span class="pull-text">Rc5</span></td></tr>
+        <tr><td>C4</td><td>C6</td><td><span class="push-text">Rc4</span></td><td><span class="pull-text">Rg3</span></td></tr>
+        <tr><td>C#4</td><td>C#6</td><td><span class="push-text">Rt4</span></td><td>–</td></tr>
+        <tr><td>D4</td><td>D6</td><td><span class="push-text">Rg3</span></td><td><span class="pull-text">Rt5</span></td></tr>
+        <tr><td>D#4</td><td>D#6</td><td><span class="push-text">Rg5</span></td><td>–</td></tr>
+        <tr><td>E4</td><td>E6</td><td><span class="push-text">Rc5</span></td><td><span class="pull-text">Rg4</span></td></tr>
+        <tr><td>F#4</td><td>F#6</td><td>–</td><td><span class="pull-text">Rg5</span></td></tr>
+        <tr><td>G4</td><td>G6</td><td><span class="push-text">Rg4</span></td><td>–</td></tr>
+        <tr><td>A4</td><td>A6</td><td><span class="push-text">Rt5</span></td><td>–</td></tr>
     </tbody>
   </table>
 
