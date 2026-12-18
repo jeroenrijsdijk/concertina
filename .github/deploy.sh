@@ -68,6 +68,7 @@ set sftp:auto-confirm yes
 open --env-password --user \"$DEPLOY_USER\" \"$URL\"
 mirror --reverse --no-perms --parallel=4 --verbose \
   --exclude-glob .git/ --exclude-glob .github/ \
+  --exclude-glob tests/ \
   --exclude-glob README.md --exclude-glob LICENSE --exclude-glob CNAME \
   ./ \"$DEPLOY_DIR\"
 "; then

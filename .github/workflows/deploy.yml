@@ -22,6 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # A failing test stops the upload, so the website keeps the last version that passed
+      - name: Run the tests
+        run: node --test tests/*.test.js
+
       - name: Install lftp
         run: sudo apt-get update -q && sudo apt-get install -y -q lftp
 

@@ -1,0 +1,20 @@
+# Runs the tests in tests/ on every pull request, so a PR shows a green tick (or a red cross)
+# before you merge. The same tests run again before every upload (deploy.yml).
+# Locally:  node --test tests/*.test.js   (Node 20 or newer, nothing to install)
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the tests
+        run: node --test tests/*.test.js

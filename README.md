@@ -30,8 +30,10 @@ The repository is the whole website [jeroenrijsdijk.nl](https://jeroenrijsdijk.n
 |---|---|
 | `index.html` | Intro page of the website |
 | `robots.txt`, `sitemap.xml` | For search engines |
-| `.github/` | The publishing workflow and its upload script (not part of the website) |
+| `.github/` | The workflows (tests, publishing) and the upload script (not part of the website) |
+| `tests/` | Automatic tests for `keys.js` and `engine.js` (not part of the website; see *Tests* below) |
 | `concertina/concertina.html` | The web tool: Analyse view and Practice view (`#practice`) |
+| `concertina/engine.js` | The fingering engine: reads the notes of an ABC tune, scores the moves between buttons and finds the best route. No page code, so it can be tested on its own |
 | `concertina/practice.js` | The practice view; follows the cursor of `concertina.html` |
 | `concertina/listen.html` | Live pitch detection from the microphone |
 | `concertina/pitch.js` | Microphone → note of the instrument (fundamental, not the loudest harmonic); used by Listen and by the practice view's Follow me |
@@ -56,7 +58,7 @@ To use your own tune, paste any ABC notation into the text area. Thousands of tu
 
 ## How the algorithm works
 
-The search is **exact** (dynamic programming / Viterbi):
+The code is in `concertina/engine.js`. The search is **exact** (dynamic programming / Viterbi):
 
 1. For each note in the tune, all buttons that produce that note are looked up
 2. Each transition between two buttons is scored (same hand, push-pull balance, preferred rows, finger hops)
@@ -91,6 +93,16 @@ K:Gmaj
 ```
 
 The ABC is read with [abcjs](https://abcjs.net), the same library that draws the sheet music: key signatures and modes, explicit accidentals (`^c`, `_B`, `=f`), octave marks and ties are handled; chord symbols, decorations and comments are ignored. Repeats are not unrolled in the table (but are played), grace notes are not fingered, and for chords only the top note is used. Anything left out is reported under the Analyse button.
+
+## Tests
+
+`tests/` checks the note names, the built-in layout, uploading your own layout, reading ABC (key signatures, repeats, chords, grace notes) and the route search. Among them:
+
+- the route search gives the same score as trying every possible route (200 random short melodies);
+- the numbers on the help page and in the FAQ (39 notes, 17 of them on more than one button) still hold;
+- The Kesh Jig gets exactly the same fingering as before. If you change the scoring on purpose, check the new fingering and paste the new route into `tests/engine.test.js`.
+
+Run them with `node --test tests/*.test.js` (Node 20 or newer, nothing to install). GitHub runs them on every pull request, and again before every upload: when a test fails, the website is not updated.
 
 ## Known limitations
 
